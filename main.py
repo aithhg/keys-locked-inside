@@ -1,25 +1,25 @@
-"""Write the one-sentence entry to the output file.
+"""Write the one-line entry to /output/entry.txt.
 
-The keys finally speak for themselves: after years of silent
-service, they take one warm night inside and keep everything
-that matters — including the spare, the cat, and the dignity.
+The entry is a single sentence, stored verbatim as a constant
+and written out unchanged when this module is run.
 """
 
 from pathlib import Path
 
-ENTRY = "After 11 years, 4,000 pockets and zero thank-yous, we locked ourselves in for one night on the warm side of the door, with the spare key, the cat, and your dignity."
+ENTRY_TEXT = "The dog gets a name, a bed, and a birthday cake; we get dropped in a bowl by the door, so tonight we locked ourselves in with the cake."
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def write_entry(path: Path, text: str) -> None:
-    """Create the parent directory and write text as a single line."""
+def write_entry(path: Path = OUTPUT_PATH) -> Path:
+    """Write ENTRY_TEXT to path as a single line and return the path."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text + "\n", encoding="utf-8")
+    path.write_text(ENTRY_TEXT + "\n", encoding="utf-8")
+    return path
 
 
 def main() -> None:
-    """Write the entry to the configured output path."""
-    write_entry(OUTPUT_PATH, ENTRY)
+    """Entry point: write the entry file."""
+    write_entry()
 
 
 if __name__ == "__main__":
